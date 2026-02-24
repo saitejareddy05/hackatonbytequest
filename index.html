@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentry | Early Health Risk Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Sentry.ai
+            </div>
+            <p class="subtitle">Advanced Behavioral & Clinical Risk Analysis</p>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                <button id="settingsBtn" class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <section id="assessment-form" class="card active-section">
+            <form id="healthForm">
+                <div class="form-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <!-- Step 1: Personal Details -->
+                <div class="form-step active" data-step="1">
+                    <h2><i class="fa-regular fa-user"></i> Personal Profile</h2>
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" required placeholder="e.g. 35" min="1" max="120">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" required placeholder="e.g. 70" min="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" required placeholder="e.g. 175" min="50">
+                        </div>
+                    </div>
+                     <button type="button" class="btn-next" onclick="nextStep(1)">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2: Lifestyle & History -->
+                <div class="form-step" data-step="2">
+                    <h2><i class="fa-solid fa-person-running"></i> Lifestyle & History</h2>
+                    <div class="input-group">
+                        <label for="sleep">Sleep Duration (hours/night)</label>
+                        <input type="number" id="sleep" placeholder="e.g. 7" min="1" max="24" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>Physical Activity</label>
+                        <div class="radio-options">
+                            <label class="radio-card">
+                                <input type="radio" name="activity" value="sedentary">
+                                <span>Sedentary</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="activity" value="moderate" checked>
+                                <span>Moderate</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="activity" value="active">
+                                <span>Active</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Smoking Habit</label>
+                        <select id="smoking">
+                            <option value="no">Non-Smoker</option>
+                            <option value="past">Past Smoker</option>
+                            <option value="current">Current Smoker</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Alcohol Consumption</label>
+                        <select id="alcohol">
+                            <option value="none">Non-Drinker</option>
+                            <option value="occasional">Occasional (Social)</option>
+                            <option value="frequent">Frequent</option>
+                            <option value="heavy">Heavy</option>
+                        </select>
+                    </div>
+                     <div class="input-group">
+                        <label>Family History of Chronic Disease</label>
+                        <select id="familyHistory">
+                            <option value="none">None</option>
+                            <option value="diabetes">Diabetes</option>
+                            <option value="heart">Heart Disease</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep(2)">Next <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Clinical & Mental Data -->
+                <div class="form-step" data-step="3">
+                    <h2><i class="fa-solid fa-notes-medical"></i> Clinical Data</h2>
+                    
+                    <div class="input-row">
+                         <div class="input-group">
+                            <label for="bp_systolic">BP Systolic (mmHg)</label>
+                            <input type="number" id="bp_systolic" placeholder="e.g. 120">
+                        </div>
+                        <div class="input-group">
+                            <label for="bp_diastolic">BP Diastolic (mmHg)</label>
+                            <input type="number" id="bp_diastolic" placeholder="e.g. 80">
+                        </div>
+                    </div>
+
+                     <div class="input-group">
+                        <label for="stress">Stress Level (1-10)</label>
+                        <input type="range" id="stress" min="1" max="10" value="5" oninput="document.getElementById('stressVal').innerText = this.value">
+                        <span class="range-val" id="stressVal">5</span>
+                    </div>
+
+                    <div class="upload-area" id="dropArea">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3>Upload Medical Reports</h3>
+                        <p>Support for JPG, PNG, PDF, DOCX</p>
+                        <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.pdf,.docx" hidden>
+                        <button type="button" class="btn-upload" onclick="document.getElementById('fileInput').click()">Select Files</button>
+                         <div id="fileList" class="file-list"></div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-prev" onclick="prevStep(3)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <button type="submit" class="btn-submit">Analyze Risk <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section id="results-panel" class="card result-container hidden">
+             <div class="loading-state hidden" id="loadingState">
+                <div class="spinner"></div>
+                <p>Consulting Medical AI Model...</p>
+            </div>
+            
+            <div id="reportContent" class="hidden">
+                <center><h2 class="result-title">Clinical Risk Assessment Report</h2></center>
+                <div class="risk-score-container">
+                     <p class="score-label">Hello! I am your Medical AI Assistant. Based on your data, here is your health index:</p>
+                     <div class="risk-circle-wrap">
+                        <svg class="risk-circle" width="160" height="160">
+                            <circle class="bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="progress" id="riskCircle" cx="80" cy="80" r="70"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span id="riskPercentage">0%</span>
+                            <small>Risk Factor</small>
+                        </div>
+                    </div>
+                    <div class="risk-label" id="riskLabel">Low Risk</div>
+                </div>
+
+                <div class="disease-breakdown">
+                    <div class="disease-card">
+                        <div class="icon-box red"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h4>Cardiac <span id="cardiacRiskVal" class="risk-val">--%</span></h4>
+                        <div class="bar-container"><div class="bar" id="cardiacBar"></div></div>
+                    </div>
+                    <div class="disease-card">
+                        <div class="icon-box blue"><i class="fa-solid fa-droplet"></i></div>
+                         <h4>Diabetes <span id="diabetesRiskVal" class="risk-val">--%</span></h4>
+                         <div class="bar-container"><div class="bar" id="diabetesBar"></div></div>
+                    </div>
+                    <div class="disease-card">
+                        <div class="icon-box purple"><i class="fa-solid fa-brain"></i></div>
+                        <h4>Stress <span id="stressRiskVal" class="risk-val">--%</span></h4>
+                        <div class="bar-container"><div class="bar" id="stressBar"></div></div>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Key Contributing Factors</h3>
+                    <ul id="factorsList"></ul>
+                </div>
+
+                <div class="suggestion-section">
+                    <h3><i class="fa-solid fa-user-doctor"></i> Preventive Suggestions</h3>
+                    <ul id="suggestionsList"></ul>
+                </div>
+
+                <div class="disclaimer-box">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Medical Disclaimer:</strong>
+                    <p>This tool is for informational purposes only and does NOT provide a medical diagnosis. The risk estimates are based on general statistical models. Always consult a qualified healthcare professional for accurate diagnosis and treatment.</p>
+                </div>
+                 <button onclick="location.reload()" class="btn-reset">Start New Assessment</button>
+            </div>
+        </section>
+
+    </main>
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-sliders"></i> Configuration</h2>
+                <button id="closeSettings" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>AI Model</label>
+                    <select id="modelSelect">
+                        <option value="">None</option>
+                        <option value="gemini-2.0-flash-exp">Gemini 2.0 Flash (Experimental)</option>
+                        <option value="gemini-1.5-flash-001">Gemini 1.5 Flash (Stable - Recommended)</option>
+                        <option value="gemini-1.5-pro-001">Gemini 1.5 Pro (Stable - High Intel)</option>
+                        <option value="gemini-1.0-pro">Gemini 1.0 Pro (Standard)</option>
+                        <option value="custom">Custom Model ID...</option>
+                    </select>
+                    <input type="text" id="customModelInput" class="mt-2 hidden" placeholder="e.g. gemini-1.5-flash-8b">
+                </div>
+                <div class="input-group">
+                    <label>API Key</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="apiKeyInput" placeholder="Enter Gemini API Key">
+                        <button type="button" id="toggleApiKey" class="eye-btn"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                    <div class="setting-helpers">
+                        <small>stored locally</small>
+                        <button id="resetApiKey" class="btn-text-danger" title="Remove custom key and use default">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn-submit">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="chatbot-container hidden">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fa-solid fa-user-doctor"></i> Medical Assistant
+            </div>
+            <button id="closeChat" class="close-chat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                Hello! I can help explain your risk assessment or answer general health questions.
+            </div>
+            <div class="chat-suggestions">
+                <button class="chip" onclick="sendQuickMessage('I have a fever, what should I do?')">🤒 Fever</button>
+                <button class="chip" onclick="sendQuickMessage('How to lower blood pressure?')">💓 BP Tips</button>
+                <button class="chip" onclick="sendQuickMessage('Diet for diabetes?')">🥗 Diabetes Diet</button>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask a health question...">
+            <button id="sendChat"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div id="chatTooltip" class="chat-tooltip">Hi! I'm your Medical Assistant Bot</div>
+    <button id="chatToggleBtn" class="chat-toggle-btn">
+        <i class="fa-solid fa-comment-medical"></i>
+    </button>
+    <script src="script.js"></script>
+</body>
+</html>
